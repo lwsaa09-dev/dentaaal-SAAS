@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #ede8e1;
+  --color-sand-deep: #e3dcd1;
+  --color-porcelain: #f8f5f0;
+  --color-cream: #fbf9f6;
+  --color-ink: #1e1e1e;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-mute: #8a8580;
+  --color-line: #e6dfd4;
+  --color-line-soft: #f0ebe3;
+
+  --color-mint: #2dd4bf;
+  --color-mint-strong: #14b8a6;
+  --color-mint-deep: #0e9d8e;
+  --color-mint-tint: #e9fbf7;
+  --color-leaf: #34d399;
+
+  --color-coral: #e8705a;
+  --color-coral-deep: #c8543f;
+  --color-coral-tint: #fdeeea;
+
+  --color-amber-tint: #fdf3df;
+  --color-amber-deep: #b4801f;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  --shadow-lift: 0 18px 45px -22px rgba(0, 0, 0, 0.22);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Cairo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.28);
+  }
+
+  /* Slim warm scrollframes */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d8d1c6 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #dcd5ca;
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: var(--shadow-soft);
+  }
+  .lift-shadow {
+    box-shadow: var(--shadow-lift);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .animate-fade-up {
+    animation: fade-up 0.35s ease-out both;
+  }
+  .animate-pop {
+    animation: pop 0.18s ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
